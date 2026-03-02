@@ -1,0 +1,163 @@
+.App {
+  font-family: "Segoe UI", Arial, sans-serif;
+  padding: 10px;
+  background: #fdfdfd;
+  min-height: 100vh;
+}
+
+/* Logo */
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #d16ba5;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Container das turmas */
+.turmas {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  margin-top: 30px;
+}
+
+/* Botões das turmas */
+.turma-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 320px;
+  min-height: 60px;
+  padding: 15px 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  text-align: center;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.turma-btn.iniciante {
+  background: linear-gradient(135deg, #4caf50, #81c784);
+}
+
+.turma-btn.avancada {
+  background: linear-gradient(135deg, #673ab7, #9575cd);
+}
+
+.turma-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Botão voltar */
+.voltar {
+  margin-bottom: 15px;
+  background: #eee;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Tabela */
+.tabela-container {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 0 auto;
+  width: 100%;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 6px;
+  text-align: center;
+}
+
+th {
+  background: #f7f7f7;
+  color: #555;
+}
+
+/* Botões de presença/falta */
+button.presente {
+  background-color: #4caf50;
+  color: white;
+}
+
+button.falta {
+  background-color: #f44336;
+  color: white;
+}
+
+/* Snackbar */
+.snackbar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+.snackbar.presente {
+  background-color: #4caf50;
+}
+
+.snackbar.falta {
+  background-color: #f44336;
+}
+
+.snackbar.limpo {
+  background-color: #999;
+}
+
+@keyframes fadein {
+  from { bottom: 0; opacity: 0; }
+  to { bottom: 20px; opacity: 1; }
+}
+
+@keyframes fadeout {
+  from { bottom: 20px; opacity: 1; }
+  to { bottom: 0; opacity: 0; }
+}
+
+/* Responsivo para celular */
+@media (max-width: 600px) {
+  .logo {
+    font-size: 22px;
+  }
+  .turma-btn {
+    font-size: 16px;
+    width: 100%;
+    min-height: 55px;
+    padding: 12px;
+  }
+  table {
+    font-size: 12px;
+  }
+  button {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+}
