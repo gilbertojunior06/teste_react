@@ -5,46 +5,76 @@
   min-height: 100vh;
 }
 
-/* Logo */
-.logo {
-  font-size: 26px;
-  font-weight: bold;
-  color: #d16ba5;
-  margin-bottom: 20px;
+/* Logo 7 Luas */
+.logo-container {
   text-align: center;
+  margin: 30px auto;
+}
+
+.logo-text {
+  font-size: 32px;
+  font-weight: bold;
+  color: #673ab7;
+  margin-bottom: 20px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+.luas {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap; /* permite quebrar em telas pequenas */
+}
+
+.lua {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #ccc 70%);
+  box-shadow: inset -5px -5px 10px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+.lua:hover {
+  transform: scale(1.2);
 }
 
 /* Container das turmas */
 .turmas {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
   align-items: center;
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
-/* Botões das turmas */
+/* Botões gerais */
 .turma-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  max-width: 320px;
-  min-height: 60px;
-  padding: 15px 20px;
-  font-size: 18px;
+  max-width: 280px;
+  min-height: 45px;
+  padding: 10px 16px;
+  font-size: 16px;
   font-weight: bold;
   color: white;
   border: none;
-  border-radius: 12px;
+  border-radius: 10px;
   cursor: pointer;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
   transition: transform 0.2s ease, box-shadow 0.3s ease;
   text-align: center;
-  white-space: normal;
-  word-wrap: break-word;
 }
 
+.turma-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Botões específicos */
 .turma-btn.iniciante {
   background: linear-gradient(135deg, #4caf50, #81c784);
 }
@@ -53,9 +83,16 @@
   background: linear-gradient(135deg, #673ab7, #9575cd);
 }
 
-.turma-btn:hover {
-  transform: scale(1.03);
-  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+.turma-btn.aulas {
+  background: linear-gradient(135deg, #2196f3, #64b5f6);
+}
+
+.turma-btn.localizacao {
+  background: linear-gradient(135deg, #ff9800, #ffb74d);
+}
+
+.turma-btn.whatsapp {
+  background: linear-gradient(135deg, #25d366, #66bb6a);
 }
 
 /* Botão voltar */
@@ -63,7 +100,7 @@
   margin-bottom: 15px;
   background: #eee;
   border: none;
-  padding: 10px 15px;
+  padding: 8px 14px;
   border-radius: 8px;
   cursor: pointer;
   font-size: 14px;
@@ -141,23 +178,79 @@ button.falta {
   to { bottom: 0; opacity: 0; }
 }
 
+/* Página de Aulas */
+.aulas-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.aulas-container h2 {
+  color: #2196f3;
+  margin-bottom: 15px;
+}
+
+.aulas-container ul {
+  list-style: none;
+  padding: 0;
+  font-size: 18px;
+}
+
+.aulas-container li {
+  margin: 8px 0;
+  font-weight: bold;
+}
+
 /* Responsivo para celular */
 @media (max-width: 600px) {
-  .logo {
-    font-size: 22px;
+  .logo-text {
+    font-size: 24px;
   }
+
   .turma-btn {
-    font-size: 16px;
+    font-size: 14px;
     width: 100%;
-    min-height: 55px;
-    padding: 12px;
+    min-height: 40px;
+    padding: 8px;
   }
+
   table {
     font-size: 12px;
   }
+
+  th, td {
+    padding: 4px;
+  }
+
   button {
     width: 22px;
     height: 22px;
     font-size: 12px;
   }
+
+  .aulas-container ul {
+    font-size: 16px;
+  }
+}
+
+/* Rodapé */
+.footer {
+  margin-top: 40px;
+  padding: 20px;
+  background-color: #f5f5f5;
+  text-align: center;
+  border-top: 1px solid #ddd;
+}
+
+.footer a {
+  color: #25d366; /* verde do WhatsApp */
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+.mapa {
+  margin-top: 15px;
 }
